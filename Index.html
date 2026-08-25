@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civil Hospital Hyderabad - Enterprise HMS</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="icon" type="image/jpeg" href="CIVIL LOGO.jpeg">
+    <style>
+        :root {
+            --bg-primary: #090d16;
+            --bg-surface: #111827;
+            --border-color: #1f293d;
+            --accent-blue: #38bdf8;
+            --accent-emerald: #10b981;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(5, 10, 18, 0.28), rgba(5, 10, 18, 0.42)),
+                url('https://photo-cdn.urdupoint.com/media/2020/02/_2/740x404/pic_1582134122.jpg') center center / cover fixed no-repeat,
+                url('civil-hospital-hyderabad.jpg') center center / cover fixed no-repeat,
+                var(--bg-primary);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(circle at top right, rgba(56,189,248,.10), transparent 35%);
+        }
+        
+        /* Ambient Background Illusions */
+        .bg-glow-1 {
+            position: fixed; top: -150px; left: -150px; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.07) 0%, rgba(9, 13, 22, 0) 70%);
+            z-index: -1; pointer-events: none;
+        }
+        .bg-glow-2 {
+            position: fixed; bottom: -150px; right: -150px; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, rgba(9, 13, 22, 0) 70%);
+            z-index: -1; pointer-events: none;
+        }
+
+        /* Smooth Custom Cursor Follower */
+        .cursor-ring {
+            position: fixed; top: 0; left: 0; width: 28px; height: 28px;
+            border: 2px solid rgba(56, 189, 248, 0.5); border-radius: 50%;
+            pointer-events: none; transform: translate(-50%, -50%);
+            transition: width 0.15s, height 0.15s, border-color 0.15s;
+            z-index: 9999; box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+        }
+        .cursor-dot {
+            position: fixed; top: 0; left: 0; width: 6px; height: 6px;
+            background-color: var(--accent-blue); border-radius: 50%;
+            pointer-events: none; transform: translate(-50%, -50%);
+            z-index: 10000;
+        }
+
+        .sidebar { height: 100vh; position: sticky; top: 0; overflow: hidden; background: rgba(9, 13, 22, 0.68); backdrop-filter: blur(8px); border-right: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; }
+        .sidebar-footer { margin-top: auto !important; padding-top: 1rem !important; padding-bottom: 0.5rem; }
+        .nav-link { color: var(--text-muted); border-radius: 8px; margin-bottom: 6px; padding: 10px 14px; transition: all 0.25s ease; cursor: pointer; font-weight: 500; }
+        .nav-link:hover, .nav-link.active { color: #ffffff; background-color: #1e293b; box-shadow: inset 3px 0 0 var(--accent-blue); }
+        
+        .card { background: rgba(17,24,39,0.70); backdrop-filter: blur(7px); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.42); }
+        .table { color: var(--text-main); border-color: var(--border-color); }
+        .form-control, .form-select { background-color: #0d1320; border-color: var(--border-color); color: var(--text-main); border-radius: 8px; padding: 10px 14px; }
+        .form-control:focus, .form-select:focus { background-color: #0d1320; border-color: var(--accent-blue); color: var(--text-main); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+        
+        .stat-card { border-left: 4px solid var(--accent-blue); transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-3px); }
+        
+        .inline-alert {
+            display: none; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; font-weight: 500; animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Professional Print Media Rules - Perfectly Aligned & Centered */
+        @media print {
+            body * { visibility: hidden !important; }
+            #printable-prescription, #printable-prescription *, #printableReportContent, #printableReportContent * { visibility: visible !important; }
+            
+            #printable-prescription { 
+                position: fixed; left: 0; top: 0; width: 100%; background: white !important; color: black !important; padding: 30px; box-shadow: none !important;
+            }
+            
+            #printableReportContent { 
+                position: fixed; left: 50%; top: 20px; transform: translateX(-50%); width: 90%; background: white !important; color: black !important; padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Ambient Illusions -->
+<div class="bg-glow-1"></div>
+<div class="bg-glow-2"></div>
+
+<!-- Cursor Follower Elements -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar Navigation -->
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse p-3">
+            <div class="text-center mb-4 pt-3">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-circle d-inline-block mb-2 text-info">
+                    <!-- <i class="fa-solid fa-hospital-user fa-2x"></i> -->
+					<img src="CIVIL LOGO.jpeg" alt="A descriptive sentence about the image">
+                </div>
+                <h5 class="text-white fw-bold mb-0">CHH - HMS</h5>
+                <small class="text-muted">Civil Hospital Hyderabad</small>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link active" onclick="switchTab('dashboard')"><i class="fa-solid fa-chart-pie me-2"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="switchTab('opd')"><i class="fa-solid fa-ticket me-2"></i> OPD & Token Desk</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="switchTab('emergency')"><i class="fa-solid fa-truck-medical me-2"></i> Emergency / Trauma</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="switchTab('doctor')"><i class="fa-solid fa-user-doctor me-2"></i> Doctor & Prescription</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="switchTab('pharmacy')"><i class="fa-solid fa-pills me-2"></i> Pharmacy & Stock</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="switchTab('reports')"><i class="fa-solid fa-file-medical-alt me-2"></i> Daily Reports</a></li>
+            </ul>
+            <div class="sidebar-footer mt-auto pt-5 text-center text-muted small">
+                <hr class="border-secondary opacity-50">
+                <p class="mb-0">AiSoftCare LLC </p>
+                <p class="mb-0 text-info fw-bold"><a href="https://aisoftcare.us">Website</a></p>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            
+            <!-- Top Header Bar -->
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-3 mb-4 border-bottom border-secondary border-opacity-50">
+                <div>
+                    <h2 class="h4 text-white fw-bold mb-0">Civil Hospital Hyderabad Command Portal</h2>
+                    <small class="text-muted">Government of Sindh Healthcare Directorate</small>
+                </div>
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <div class="btn-group me-2">
+                        <button type="button" class="btn btn-sm btn-outline-secondary text-white position-relative">
+                            <i class="fa-solid fa-bell me-1"></i> Notifications <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">2</span>
+                        </button>
+                    </div>
+                    <span class="badge bg-success bg-opacity-75 text-white d-flex align-items-center px-3 py-2"><i class="fa-solid fa-circle fa-2xs me-2 text-white"></i> Live Network Active</span>
+                </div>
+            </div>
+
+            <!-- TAB 1: DASHBOARD -->
+            <div id="tab-dashboard" class="tab-section">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <div class="card p-3 stat-card">
+                            <div class="text-muted small">Total OPD Registered</div>
+                            <h3 class="text-white fw-bold mt-1" id="statOpdCount">0</h3>
+                            <span class="text-info small"><i class="fa-solid fa-arrow-up"></i> Live Counter</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card p-3 stat-card border-danger">
+                            <div class="text-muted small">Emergency Admissions</div>
+                            <h3 class="text-white fw-bold mt-1" id="statEmgCount">0</h3>
+                            <span class="text-danger small"><i class="fa-solid fa-triangle-exclamation"></i> Trauma Active</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card p-3 stat-card border-warning">
+                            <div class="text-muted small">Active Doctors on Duty</div>
+                            <h3 class="text-white fw-bold mt-1">142</h3>
+                            <span class="text-warning small">All Shifts Covered</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card p-3 stat-card border-success">
+                            <div class="text-muted small">Free Medicines Issued</div>
+                            <h3 class="text-white fw-bold mt-1" id="statMedsValue">Rs. 0</h3>
+                            <span class="text-success small">Govt Subsidy Funded</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-8">
+                        <div class="card p-4">
+                            <h5 class="text-white mb-3">Departmental Patient Distribution Load</h5>
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between mb-1"><span>General Medicine</span><span id="loadGen">0%</span></div>
+                                <div class="progress bg-dark" style="height: 8px;"><div id="barGen" class="progress-bar bg-info" style="width: 0%"></div></div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between mb-1"><span>Paediatrics</span><span id="loadPaed">0%</span></div>
+                                <div class="progress bg-dark" style="height: 8px;"><div id="barPaed" class="progress-bar bg-success" style="width: 0%"></div></div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between mb-1"><span>Orthopedics & Trauma</span><span id="loadOrtho">0%</span></div>
+                                <div class="progress bg-dark" style="height: 8px;"><div id="barOrtho" class="progress-bar bg-warning" style="width: 0%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card p-4 h-100">
+                            <h5 class="text-white mb-3">Quick Navigation</h5>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-info text-start" onclick="switchTab('opd')"><i class="fa-solid fa-plus me-2"></i> Register New OPD Patient</button>
+                                <button class="btn btn-outline-danger text-start" onclick="switchTab('emergency')"><i class="fa-solid fa-ambulance me-2"></i> Emergency Trauma Intake</button>
+                                <button class="btn btn-outline-success text-start" onclick="switchTab('doctor')"><i class="fa-solid fa-prescription me-2"></i> Issue Digital Prescription</button>
+                                <button class="btn btn-outline-light text-start" onclick="switchTab('reports')"><i class="fa-solid fa-file-medical-alt me-2"></i> View System Reports</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: OPD & TOKEN DESK -->
+            <div id="tab-opd" class="tab-section" style="display: none;">
+                <div class="card p-4 mb-4">
+                    <h4 class="text-white mb-3"><i class="fa-solid fa-ticket me-2 text-info"></i> OPD Registration & Token Desk</h4>
+                    
+                    <div id="opdSuccessAlert" class="inline-alert bg-success text-white">
+                        <i class="fa-solid fa-check-circle me-2"></i><span id="opdAlertText">Patient successfully registered!</span>
+                    </div>
+
+                    <form id="opdForm" onsubmit="addOpdPatient(event)">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label small text-muted">Patient Full Name</label>
+                                <input type="text" class="form-control" id="opdName" placeholder="e.g. Ali Ahmed" required>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label small text-muted">Age</label>
+                                <input type="number" class="form-control" id="opdAge" placeholder="Years" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-muted">Gender</label>
+                                <select class="form-select" id="opdGender">
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-muted">Department</label>
+                                <select class="form-select" id="opdDept">
+                                    <option>General Medicine</option>
+                                    <option>Paediatrics</option>
+                                    <option>Orthopedics</option>
+                                    <option>Cardiology</option>
+                                    <option>Eye & ENT</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small text-muted">Phone Number / Contact</label>
+                                <input type="text" class="form-control" id="opdPhone" placeholder="03XX-XXXXXXX" required>
+                            </div>
+                            <div class="col-md-8 d-flex align-items-end">
+                                <button type="submit" class="btn btn-info w-100 fw-bold text-dark"><i class="fa-solid fa-plus me-2"></i> Register & Add to Queue (Fee: Rs. 20)</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="text-white mb-0">Today's Registered OPD Queue</h5>
+                        <button class="btn btn-sm btn-outline-danger" onclick="clearOpdData()"><i class="fa-solid fa-trash me-1"></i> Reset Queue</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr class="text-muted small">
+                                    <th>Token #</th>
+                                    <th>Patient Name</th>
+                                    <th>Age/Gender</th>
+                                    <th>Department</th>
+                                    <th>Contact</th>
+                                    <th>Status / Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="opdTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: EMERGENCY -->
+            <div id="tab-emergency" class="tab-section" style="display: none;">
+                <div class="card p-4 mb-4 border-danger">
+                    <h4 class="text-danger mb-3"><i class="fa-solid fa-truck-medical me-2"></i> Emergency & Trauma Intake Unit</h4>
+                    
+                    <div id="emgSuccessAlert" class="inline-alert bg-danger text-white">
+                        <i class="fa-solid fa-check-circle me-2"></i><span id="emgAlertText">Emergency case admitted!</span>
+                    </div>
+
+                    <form id="emgForm" onsubmit="addEmergencyPatient(event)">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label small text-muted">Patient Name / Identifier</label>
+                                <input type="text" class="form-control" id="emgName" placeholder="e.g. Ghulam Qadir" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small text-muted">Condition / Injury Reason</label>
+                                <input type="text" class="form-control" id="emgCondition" placeholder="e.g. Road Traffic Accident" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small text-muted">Triage Severity</label>
+                                <select class="form-select border-danger" id="emgTriage">
+                                    <option value="Red">Red (Critical / Life Threatening)</option>
+                                    <option value="Yellow">Yellow (Urgent)</option>
+                                    <option value="Green">Green (Minor Injury)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small text-muted">Assigned Bed</label>
+                                <select class="form-select" id="emgBed">
+                                    <option>Bed #01 - Resuscitation</option>
+                                    <option>Bed #04 - Surgical Trauma</option>
+                                    <option>Bed #09 - Cardiac Care</option>
+                                </select>
+                            </div>
+                            <div class="col-md-8 d-flex align-items-end">
+                                <button type="submit" class="btn btn-danger w-100 fw-bold"><i class="fa-solid fa-bolt me-2"></i> Add to Emergency Ward</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card p-4">
+                    <h5 class="text-white mb-3">Active Emergency Trauma Cases</h5>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr class="text-muted small">
+                                    <th>Case ID</th>
+                                    <th>Patient Details</th>
+                                    <th>Condition</th>
+                                    <th>Bed</th>
+                                    <th>Triage</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="emgTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: DOCTOR & PRESCRIPTION -->
+            <div id="tab-doctor" class="tab-section" style="display: none;">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card p-4 h-100">
+                            <h4 class="text-white mb-3"><i class="fa-solid fa-prescription me-2 text-success"></i> Digital Prescription Desk</h4>
+                            <div class="mb-3">
+                                <label class="form-label small text-muted">Select Patient from Queue</label>
+                                <select class="form-select" id="rxPatientSelect" onchange="loadPatientForRx()"></select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small text-muted">Clinical Diagnosis</label>
+                                <textarea class="form-control" id="rxDiagnosisInput" rows="2" placeholder="Enter diagnosis findings..."></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small text-muted">Rx Medicines & Dosage</label>
+                                <textarea class="form-control" id="rxMedicinesInput" rows="3" placeholder="1. Tab Panadol 500mg - TDS&#10;2. Syr Augmentin - BD"></textarea>
+                            </div>
+                            <button class="btn btn-success w-100 fw-bold" onclick="printPrescription()"><i class="fa-solid fa-print me-2"></i> Print Official Hospital Slip</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card p-4 h-100 bg-white text-dark shadow-lg" id="printable-prescription">
+                            <div class="text-center border-bottom pb-3 mb-3">
+                                <h4 class="fw-bold mb-0 text-dark">CIVIL HOSPITAL HYDERABAD</h4>
+                                <small class="text-muted">Government Teaching Hospital - Sindh</small>
+                            </div>
+                            <div class="d-flex justify-content-between small mb-3">
+                                <div><strong>Patient:</strong> <span id="slipName">Select Patient</span></div>
+                                <div><strong>Token:</strong> <span id="slipToken">---</span></div>
+                                <div><strong>Date:</strong> <span id="slipDate"></span></div>
+                            </div>
+                            <div class="mb-3">
+                                <strong class="small text-muted">DIAGNOSIS:</strong>
+                                <p id="slipDiag" class="border p-2 rounded bg-light mb-0 text-dark">Awaiting diagnosis entry...</p>
+                            </div>
+                            <div class="mb-4">
+                                <strong class="small text-muted">Rx (MEDICINES):</strong>
+                                <p id="slipMeds" class="border p-2 rounded bg-light mb-0 text-dark" style="white-space: pre-line;">Awaiting medication details...</p>
+                            </div>
+                            <div class="mt-auto pt-4 d-flex justify-content-between align-items-end border-top">
+                                <small class="text-muted">Issued via CHH Enterprise Portal</small>
+                                <div class="text-center text-dark">
+                                    <div style="font-family: monospace; font-size: 11px;" class="mb-1">Dr. S. A. Shaikh (F.C.P.S)</div>
+                                    <div style="font-size: 10px;" class="text-muted">Civil Hospital Hyderabad</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: PHARMACY & STOCK -->
+            <div id="tab-pharmacy" class="tab-section" style="display: none;">
+                <div class="card p-4 mb-4 border-warning">
+                    <h4 class="text-white mb-3"><i class="fa-solid fa-circle-plus me-2 text-warning"></i> Add New Medicine to Inventory</h4>
+                    
+                    <div id="medSuccessAlert" class="inline-alert bg-warning text-dark fw-bold">
+                        <i class="fa-solid fa-check-circle me-2"></i><span id="medAlertText">Medicine successfully added to stock!</span>
+                    </div>
+
+                    <form id="medForm" onsubmit="addNewMedicine(event)">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label small text-muted">Medicine Name & Strength</label>
+                                <input type="text" class="form-control" id="medNameInput" placeholder="e.g. Azithromycin 500mg" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small text-muted">Category / Type</label>
+                                <select class="form-select" id="medCategoryInput">
+                                    <option>Tablet / Capsule</option>
+                                    <option>Syrup / Suspension</option>
+                                    <option>Injectable / Vial</option>
+                                    <option>Ointment / Cream</option>
+                                    <option>Surgical Item</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label small text-muted">Stock Quantity</label>
+                                <input type="text" class="form-control" id="medStockInput" placeholder="e.g. 10,000 units" required>
+                            </div>
+                            <div class="col-md-3 d-flex align-items-end">
+                                <button type="submit" class="btn btn-warning w-100 fw-bold text-dark"><i class="fa-solid fa-plus me-2"></i> Save to Stock</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="text-white mb-0"><i class="fa-solid fa-pills me-2 text-warning"></i> Central Pharmacy Inventory</h5>
+                        <span class="badge bg-secondary text-light">Live Government Stock Ledger</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr class="text-muted small">
+                                    <th>Item Code</th>
+                                    <th>Medicine Name</th>
+                                    <th>Category</th>
+                                    <th>Available Stock</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pharmacyTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: REPORTS -->
+            <div id="tab-reports" class="tab-section" style="display: none;">
+                <div class="card p-4">
+                    <h4 class="text-white mb-3"><i class="fa-solid fa-file-medical-alt me-2 text-info"></i> Daily Administrative Audit & Shift Logs</h4>
+                    <p class="text-muted">Official report generation for the Medical Superintendent (MS) Civil Hospital Hyderabad.</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="border border-secondary p-3 rounded bg-dark bg-opacity-25 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <h6 class="text-white"><i class="fa-solid fa-chart-line me-2 text-info"></i> Detailed OPD Analytics</h6>
+                                    <p class="small text-muted mb-3">Comprehensive breakdown of daily patient traffic, departmental loads, and peak hours.</p>
+                                </div>
+                                <button class="btn btn-sm btn-outline-info w-100" onclick="showMoreDetails('OPD Analytics')">Show More</button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border border-secondary p-3 rounded bg-dark bg-opacity-25 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <h6 class="text-white"><i class="fa-solid fa-bed-pulse me-2 text-danger"></i> Emergency Ward & Bed Occupancy</h6>
+                                    <p class="small text-muted mb-3">Real-time status of emergency beds, trauma cases, and critical care unit capacity.</p>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger w-100" onclick="showMoreDetails('Emergency Bed Status')">Show More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- Report Details Modal -->
+<div class="modal fade" id="reportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark border border-secondary text-white">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title" id="reportModalTitle"><i class="fa-solid fa-file-lines me-2 text-info"></i> Report Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Wrapper id for printing target -->
+                <div id="printableReportContent" class="p-2">
+                    <!-- Dynamic Content Injected Here -->
+                </div>
+            </div>
+            <div class="modal-footer border-secondary">
+                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-sm btn-info" onclick="printReportModal()"><i class="fa-solid fa-print me-1"></i> Print Report</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Custom Smooth Cursor Follower Script
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorDot.style.left = `${mouseX}px`;
+        cursorDot.style.top = `${mouseY}px`;
+    });
+
+    function renderCursor() {
+        ringX += (mouseX - ringX) * 0.15;
+        ringY += (mouseY - ringY) * 0.15;
+        cursorRing.style.left = `${ringX}px`;
+        cursorRing.style.top = `${ringY}px`;
+        requestAnimationFrame(renderCursor);
+    }
+    renderCursor();
+
+    // State Management via LocalStorage
+    let opdPatients = JSON.parse(localStorage.getItem('chh_opd')) || [
+        { token: 'OPD-101', name: 'Ahmed Khan', age: 35, gender: 'Male', dept: 'General Medicine', phone: '0300-1234567', status: 'Waiting' },
+        { token: 'OPD-102', name: 'Zainab Bibi', age: 28, gender: 'Female', dept: 'Paediatrics', phone: '0312-9876543', status: 'Consulted' }
+    ];
+
+    let emergencyPatients = JSON.parse(localStorage.getItem('chh_emg')) || [
+        { id: 'EM-901', name: 'Gul Sher', condition: 'Road Traffic Accident', bed: 'Bed #01', triage: 'Red' },
+        { id: 'EM-902', name: 'Sakeena Begum', condition: 'Severe Cardiac Pain', bed: 'Bed #03', triage: 'Red' }
+    ];
+
+    let pharmacyStock = JSON.parse(localStorage.getItem('chh_pharmacy')) || [
+        { code: 'MED-001', name: 'Paracetamol 500mg Tablets', category: 'Tablet / Capsule', stock: '45,000 strips', status: 'In Stock' },
+        { code: 'MED-002', name: 'Amoxicillin 250mg Capsules', category: 'Tablet / Capsule', stock: '12,500 strips', status: 'In Stock' },
+        { code: 'MED-003', name: 'Insulin Regular (Human)', category: 'Injectable / Vial', stock: '850 vials', status: 'Low Stock' }
+    ];
+
+    let tokenCounter = opdPatients.length > 0 ? parseInt(opdPatients[opdPatients.length - 1].token.split('-')[1]) + 1 : 101;
+    let emgCounter = 903;
+    let medCounter = pharmacyStock.length + 1;
+
+    window.onload = function() {
+        renderAll();
+        document.getElementById('slipDate').innerText = new Date().toLocaleDateString();
+    };
+
+    function saveData() {
+        localStorage.setItem('chh_opd', JSON.stringify(opdPatients));
+        localStorage.setItem('chh_emg', JSON.stringify(emergencyPatients));
+        localStorage.setItem('chh_pharmacy', JSON.stringify(pharmacyStock));
+        renderAll();
+    }
+
+    function renderAll() {
+        renderOpdTable();
+        renderEmgTable();
+        renderPharmacyTable();
+        updateDashboardStats();
+        updateRxDropdown();
+    }
+
+    // Tab Switching
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-section').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.sidebar .nav-link').forEach(el => el.classList.remove('active'));
+        
+        document.getElementById('tab-' + tabId).style.display = 'block';
+        event.currentTarget.classList.add('active');
+    }
+
+    // OPD Logic
+    function addOpdPatient(e) {
+        e.preventDefault();
+        const name = document.getElementById('opdName').value;
+        const age = document.getElementById('opdAge').value;
+        const gender = document.getElementById('opdGender').value;
+        const dept = document.getElementById('opdDept').value;
+        const phone = document.getElementById('opdPhone').value;
+
+        const newToken = `OPD-${tokenCounter++}`;
+        opdPatients.push({ token: newToken, name, age, gender, dept, phone, status: 'Waiting' });
+        
+        saveData();
+        document.getElementById('opdForm').reset();
+
+        const alertBox = document.getElementById('opdSuccessAlert');
+        document.getElementById('opdAlertText').innerText = `Token ${newToken} generated successfully for ${name}! Added to queue below.`;
+        alertBox.style.display = 'block';
+        setTimeout(() => { alertBox.style.display = 'none'; }, 4000);
+    }
+
+    function renderOpdTable() {
+        const tbody = document.getElementById('opdTableBody');
+        tbody.innerHTML = '';
+        if(opdPatients.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-3">No OPD patients registered today.</td></tr>`;
+            return;
+        }
+        opdPatients.forEach((p, index) => {
+            tbody.innerHTML += `
+                <tr>
+                    <td><span class="badge bg-info text-dark">${p.token}</span></td>
+                    <td class="fw-semibold">${p.name}</td>
+                    <td>${p.age} / ${p.gender}</td>
+                    <td>${p.dept}</td>
+                    <td>${p.phone}</td>
+                    <td>
+                        <span class="badge ${p.status === 'Waiting' ? 'bg-warning text-dark' : 'bg-success'} me-2">${p.status}</span>
+                        <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="toggleOpdStatus(${index})"><i class="fa-solid fa-sync"></i></button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    function toggleOpdStatus(index) {
+        opdPatients[index].status = opdPatients[index].status === 'Waiting' ? 'Consulted' : 'Waiting';
+        saveData();
+    }
+
+    function clearOpdData() {
+        opdPatients = [];
+        saveData();
+    }
+
+    // Emergency Logic
+    function addEmergencyPatient(e) {
+        e.preventDefault();
+        const name = document.getElementById('emgName').value;
+        const condition = document.getElementById('emgCondition').value;
+        const triage = document.getElementById('emgTriage').value;
+        const bed = document.getElementById('emgBed').value;
+
+        const newId = `EM-${emgCounter++}`;
+        emergencyPatients.push({ id: newId, name, condition, bed, triage });
+        
+        saveData();
+        document.getElementById('emgForm').reset();
+
+        const alertBox = document.getElementById('emgSuccessAlert');
+        document.getElementById('emgAlertText').innerText = `Emergency Case ${newId} (${name}) admitted to ${bed}!`;
+        alertBox.style.display = 'block';
+        setTimeout(() => { alertBox.style.display = 'none'; }, 4000);
+    }
+
+    function renderEmgTable() {
+        const tbody = document.getElementById('emgTableBody');
+        tbody.innerHTML = '';
+        if(emergencyPatients.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-3">No active emergency trauma cases.</td></tr>`;
+            return;
+        }
+        emergencyPatients.forEach((e, index) => {
+            let badgeClass = e.triage === 'Red' ? 'bg-danger' : (e.triage === 'Yellow' ? 'bg-warning text-dark' : 'bg-success');
+            tbody.innerHTML += `
+                <tr>
+                    <td><span class="badge bg-danger">${e.id}</span></td>
+                    <td class="fw-semibold">${e.name}</td>
+                    <td>${e.condition}</td>
+                    <td>${e.bed}</td>
+                    <td><span class="badge ${badgeClass}">${e.triage}</span></td>
+                    <td><button class="btn btn-sm btn-outline-danger py-0 px-2" onclick="dischargeEmg(${index})"><i class="fa-solid fa-check"></i> Discharge</button></td>
+                </tr>
+            `;
+        });
+    }
+
+    function dischargeEmg(index) {
+        emergencyPatients.splice(index, 1);
+        saveData();
+    }
+
+    // Pharmacy Inline Entry Logic
+    function addNewMedicine(e) {
+        e.preventDefault();
+        const name = document.getElementById('medNameInput').value;
+        const category = document.getElementById('medCategoryInput').value;
+        const stock = document.getElementById('medStockInput').value;
+
+        const code = `MED-00${medCounter++}`;
+        pharmacyStock.push({ code, name, category, stock, status: 'In Stock' });
+
+        saveData();
+        document.getElementById('medForm').reset();
+
+        const alertBox = document.getElementById('medSuccessAlert');
+        document.getElementById('medAlertText').innerText = `Medicine '${name}' added successfully to inventory!`;
+        alertBox.style.display = 'block';
+        setTimeout(() => { alertBox.style.display = 'none'; }, 4000);
+    }
+
+    function renderPharmacyTable() {
+        const tbody = document.getElementById('pharmacyTableBody');
+        tbody.innerHTML = '';
+        if(pharmacyStock.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-3">No medicines in inventory.</td></tr>`;
+            return;
+        }
+        pharmacyStock.forEach(m => {
+            let statusBadge = m.status === 'In Stock' ? 'bg-success' : 'bg-warning text-dark';
+            tbody.innerHTML += `
+                <tr>
+                    <td><span class="badge bg-secondary">${m.code}</span></td>
+                    <td class="fw-semibold">${m.name}</td>
+                    <td>${m.category}</td>
+                    <td>${m.stock}</td>
+                    <td><span class="badge ${statusBadge}">${m.status}</span></td>
+                </tr>
+            `;
+        });
+    }
+
+    // Doctor Prescription Logic
+    function updateRxDropdown() {
+        const select = document.getElementById('rxPatientSelect');
+        select.innerHTML = '';
+        if(opdPatients.length === 0) {
+            select.innerHTML = `<option>No patients available in queue</option>`;
+            return;
+        }
+        opdPatients.forEach(p => {
+            select.innerHTML += `<option value="${p.token}">${p.token} - ${p.name} (${p.dept})</option>`;
+        });
+        loadPatientForRx();
+    }
+
+    function loadPatientForRx() {
+        const selectVal = document.getElementById('rxPatientSelect').value;
+        const patient = opdPatients.find(p => p.token === selectVal);
+        if(patient) {
+            document.getElementById('slipName').innerText = patient.name;
+            document.getElementById('slipToken').innerText = patient.token;
+        }
+    }
+
+    function printPrescription() {
+        const diag = document.getElementById('rxDiagnosisInput').value;
+        const meds = document.getElementById('rxMedicinesInput').value;
+        if(diag) document.getElementById('slipDiag').innerText = diag;
+        if(meds) document.getElementById('slipMeds').innerText = meds;
+        window.print();
+    }
+
+    // Dashboard Stats Calculations
+    function updateDashboardStats() {
+        document.getElementById('statOpdCount').innerText = opdPatients.length * 14 + 1200;
+        document.getElementById('statEmgCount').innerText = emergencyPatients.length + 85;
+        document.getElementById('statMedsValue').innerText = `Rs. ${(pharmacyStock.length * 150000 + 800000).toLocaleString()}`;
+        
+        let total = opdPatients.length || 1;
+        let genCount = opdPatients.filter(p => p.dept === 'General Medicine').length;
+        let paedCount = opdPatients.filter(p => p.dept === 'Paediatrics').length;
+        let orthoCount = opdPatients.filter(p => p.dept === 'Orthopedics').length;
+
+        let genPct = Math.min(Math.round((genCount / total) * 100) + 60, 95);
+        let paedPct = Math.min(Math.round((paedCount / total) * 100) + 45, 85);
+        let orthoPct = Math.min(Math.round((orthoCount / total) * 100) + 30, 70);
+
+        document.getElementById('loadGen').innerText = `${genPct}%`;
+        document.getElementById('barGen').style.width = `${genPct}%`;
+        document.getElementById('loadPaed').innerText = `${paedPct}%`;
+        document.getElementById('barPaed').style.width = `${paedPct}%`;
+        document.getElementById('loadOrtho').innerText = `${orthoPct}%`;
+        document.getElementById('barOrtho').style.width = `${orthoPct}%`;
+    }
+
+    // Show More Details Modal Handler
+    function showMoreDetails(reportType) {
+        const modalTitle = document.getElementById('reportModalTitle');
+        const modalBody = document.getElementById('printableReportContent');
+        
+        if (reportType === 'OPD Analytics') {
+            modalTitle.innerHTML = `<i class="fa-solid fa-chart-line me-2 text-info"></i> Detailed OPD Analytics & Traffic`;
+            modalBody.innerHTML = `
+                <h4 class="text-dark fw-bold mb-1">Civil Hospital Hyderabad</h4>
+                <p class="text-muted small">Generated on: ${new Date().toLocaleString()} | Official Administrative Report</p>
+                <hr>
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered text-dark">
+                        <thead class="table-light">
+                            <tr><th>Department</th><th>Registered Today</th><th>Consulted</th><th>Pending</th><th>Avg Wait Time</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>General Medicine</td><td>450</td><td>410</td><td>40</td><td>18 mins</td></tr>
+                            <tr><td>Paediatrics</td><td>320</td><td>295</td><td>25</td><td>14 mins</td></tr>
+                            <tr><td>Orthopedics & Trauma</td><td>210</td><td>185</td><td>25</td><td>22 mins</td></tr>
+                            <tr><td>Cardiology</td><td>140</td><td>128</td><td>12</td><td>10 mins</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        } else {
+            modalTitle.innerHTML = `<i class="fa-solid fa-bed-pulse me-2 text-danger"></i> Emergency Ward & Bed Occupancy Status`;
+            modalBody.innerHTML = `
+                <h4 class="text-dark fw-bold mb-1">Civil Hospital Hyderabad</h4>
+                <p class="text-muted small">Generated on: ${new Date().toLocaleString()} | Trauma & Emergency Unit Ledger</p>
+                <hr>
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered text-dark">
+                        <thead class="table-light">
+                            <tr><th>Ward / Unit</th><th>Total Beds</th><th>Occupied</th><th>Available</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Resuscitation (Red Zone)</td><td>10</td><td>8</td><td>2</td><td><span class="badge bg-danger">Critical Load</span></td></tr>
+                            <tr><td>Surgical Trauma Ward</td><td>25</td><td>18</td><td>7</td><td><span class="badge bg-warning text-dark">Moderate</span></td></tr>
+                            <tr><td>Cardiac Care Unit (CCU)</td><td>15</td><td>12</td><td>3</td><td><span class="badge bg-danger">High Occupancy</span></td></tr>
+                            <tr><td>General Emergency Observation</td><td>40</td><td>25</td><td>15</td><td><span class="badge bg-success">Stable</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        const reportModal = new bootstrap.Modal(document.getElementById('reportModal'));
+        reportModal.show();
+    }
+
+    // Clean and Robust Print Function for Modal Report
+    function printReportModal() {
+        window.print();
+    }
+</script>
+</body>
+</html>
